@@ -1,4 +1,12 @@
 <?php
+session_start();
+
+// wajib login
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit;
+}
+
 $jenis = $_GET['jenis'] ?? 'PS4';
 
 if (!in_array($jenis, ['PS4', 'PS5'])) {
