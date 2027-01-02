@@ -25,7 +25,7 @@
     <div class="card">
       <img src="image/ps4.jpg" alt="PlayStation 4">
         <h2>PlayStation 4</h2>
-        <p>Harga: Rp25.000 / jam</p>
+        <p>Harga: Rp10.000 / jam</p>
 
         <a href="pemesanan.php?jenis=PS4" class="btn">
             Sewa Sekarang
@@ -35,7 +35,7 @@
     <div class="card">
        <img src="image/ps5.jpg" alt="PlayStation 5">
         <h2>PlayStation 5</h2>
-        <p>Harga: Rp40.000 / jam</p>
+        <p>Harga: Rp15.000 / jam</p>
 
         <a href="pemesanan.php?jenis=PS5" class="btn">
             Sewa Sekarang

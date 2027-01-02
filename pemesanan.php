@@ -19,6 +19,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $nama = htmlspecialchars($_POST['nama']);
     $durasi = (int) $_POST['durasi'];
     $total = $harga * $durasi;
+
+    // simpan pesanan ke MySQL
+    try {
+        $db = new mysqli("localhost", "root", "", "playzone");
+        $stmt = $db->prepare("INSERT INTO pesanan (nama, jenis, durasi, total) VALUES (?, ?, ?, ?)");
+        $namaAsli = $_POST['nama'];
+        $stmt->bind_param("ssii", $namaAsli, $jenis, $durasi, $total);
+        $stmt->execute();
+        $pesan = "Pesanan berhasil disimpan.";
+    } catch (mysqli_sql_exception $e) {
+        $pesan = "Pesanan belum tersimpan. Periksa MySQL dan database playzone.";
+    }
 }
 ?>
 
@@ -57,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <?php if (isset($total)) : ?>
         <div class="hasil">
             <h3>Detail Pemesanan</h3>
+            <p><?php echo $pesan; ?></p>
             <p>Nama: <?php echo $nama; ?></p>
             <p>Jenis: <?php echo $jenis; ?></p>
             <p>Durasi: <?php echo $durasi; ?> Jam</p>
